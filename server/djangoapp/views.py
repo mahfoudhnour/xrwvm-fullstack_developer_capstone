@@ -63,3 +63,10 @@ def login_user(request):
 # Create a `add_review` view to submit a review
 # def add_review(request):
 # ...
+
+
+def logout_request(request):
+    from django.contrib.auth import logout
+    from django.http import JsonResponse
+    logout(request)
+    return JsonResponse({"userName": ""})
