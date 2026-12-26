@@ -8,6 +8,7 @@ from django.conf import settings
 
 app_name = 'djangoapp'
 urlpatterns = [
+    path(route='get_cars', view=views.get_cars, name='get_cars'),
     path(route='logout', view=views.logout_request, name='logout'),
     path(route='login', view=views.login_user, name='login'),
     # # path for registration

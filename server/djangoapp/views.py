@@ -70,3 +70,14 @@ def logout_request(request):
     from django.http import JsonResponse
     logout(request)
     return JsonResponse({"userName": ""})
+
+
+def get_cars(request):
+    from django.http import JsonResponse
+    from .models import CarModel
+    from .populate import initiate
+    if not CarModel.objects.exists():
+        initiate()
+    cars = [{"CarModel": c.name, "CarMake": c.car_make.name}
+            for c in CarModel.objects.select_related("car_make")]
+    return JsonResponse({"CarModels": cars})
